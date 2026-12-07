@@ -1,0 +1,41 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f5f9;
+    margin: 0;
+    padding: 30px;
+}
+
+.resource {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.resource h3 {
+    color: #2563eb;
+}
+
+.resource p {
+    color: #444;
+}
+
+.resource img {
+    width: 150px;
+    height: 100px;
+    object-fit: cover;
+}
+
+<?php
+$practiceResources = array_filter($resources, function ($resource) {
+    return $resource["category"] === "Practice";
+});
+?>
+
+<h2>Practice Resources</h2>
+
+<?php foreach ($practiceResources as $resource): ?>
+    <p><?= $resource["title"] ?></p>
+<?php endforeach; ?>
